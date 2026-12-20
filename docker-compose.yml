@@ -1,0 +1,22 @@
+services:
+  swarm-prolog:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swarm-revenue-prolog
+    restart: unless-stopped
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    environment:
+      PORT: "7860"
+      PROLOG_PORT: "8081"
+    volumes:
+      - ./shards:/app/shards
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7860/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
