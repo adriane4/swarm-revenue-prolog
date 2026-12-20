@@ -26,6 +26,9 @@ payment_mode(live_enforced) :-
     env_non_empty('MOMO_API_KEY'),
     env_non_empty('TELEGRAM_WALLET_ADDRESS'),
     !.
+payment_mode(ton_live) :-
+    env_non_empty('TELEGRAM_WALLET_ADDRESS'),
+    !.
 payment_mode(sandbox_ready).
 
 credential_readiness(Readiness) :-
