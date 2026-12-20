@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: swarm-revenue-prolog
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: PROLOG_PORT
+        value: "8081"
+      - key: MOMO_ENV
+        value: sandbox
+      - key: TELEGRAM_WALLET_ADDRESS
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: MOMO_API_KEY
+        sync: false
+      - key: MOMO_SUBSCRIPTION_KEY
+        sync: false
+      - key: MOMO_USER_ID
+        sync: false
