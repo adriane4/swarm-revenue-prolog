@@ -114,29 +114,10 @@ bootstrap_day1_swarm(Summary) :-
         100,
         rw
     )),
-    assertz(strategy_weight(pain_cost_anchor, 1.35, 18)),
-    assertz(strategy_weight(free_preview_hook, 1.50, 24)),
-    assertz(strategy_weight(urgency_timer_nudge, 1.15, 11)),
-    assertz(strategy_weight(linguistic_mirror, 1.40, 21)),
-    (   learned_pattern(_, _, _, _)
-    ->  true
-    ;   assertz(learned_pattern(
-            pat_seed_01,
-            urgency_loss,
-            'Show 15% free preview first, anchor cost of inaction vs 200-500 RWF.',
-            0.84
-        )),
-        assertz(learned_pattern(
-            pat_seed_02,
-            time_waste,
-            'Mirror customer slang in under 20 words and ask one yes/no trigger.',
-            0.79
-        ))
-    ),
-    (   agent(1, _, _, _)
-    ->  true
-    ;   seed_demo_agents
-    ),
+    assertz(strategy_weight(pain_cost_anchor, 1.00, 0)),
+    assertz(strategy_weight(free_preview_hook, 1.00, 0)),
+    assertz(strategy_weight(urgency_timer_nudge, 1.00, 0)),
+    assertz(strategy_weight(linguistic_mirror, 1.00, 0)),
     Summary = _{
         bootstrapped: true,
         offers_loaded: 5,
