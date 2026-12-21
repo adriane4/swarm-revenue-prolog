@@ -1,0 +1,27 @@
+name: swarm-revenue-prolog
+services:
+  - name: web
+    type: web
+    git:
+      repository: github.com/adriane4/swarm-revenue-prolog
+      branch: main
+    build:
+      type: docker
+      dockerfile: Dockerfile.node
+    instance_type: free
+    regions:
+      - fra
+    ports:
+      - port: 3000
+        protocol: http
+    env:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: MOMO_ENV
+        value: sandbox
+    health_check:
+      http:
+        path: /health
+        port: 3000
